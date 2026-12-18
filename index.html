@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coming Soon</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #0d1117; /* GitHub dark theme background */
+      color: #e6edf3;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 20px;
+    }
+
+    h1 {
+      font-size: 3rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .counter {
+      font-size: 1.25rem;
+      color: #8b949e;
+      font-variant-numeric: tabular-nums; /* Prevents text jitter as numbers tick */
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Coming Soon</h1>
+  <div class="counter" id="timer">0d 0h 0m 0s</div>
+
+  <script>
+    // Replace this with the exact date/time you post the site (ISO 8601 format)
+    const startDate = new Date("2026-05-13T02:53:00-05:00").getTime();
+
+    function updateCounter() {
+      const now = new Date().getTime();
+      const diff = now - startDate;
+
+      // If the start date is in the future, show zeros
+      if (diff < 0) {
+        document.getElementById("timer").textContent = "0d 0h 0m 0s";
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+      document.getElementById("timer").textContent = 
+        `${days}d ${hours}h ${minutes}m ${seconds}s`;
+    }
+
+    // Run immediately so there's no 1-second delay on load, then update every second
+    updateCounter();
+    setInterval(updateCounter, 1000);
+  </script>
+
+</body>
+</html>
